@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Trading Risk Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary">
+      <div class="brand">
+        <span class="brand-mark">AR</span>
+        <div>
+          <strong>RiskPilot</strong>
+          <span>AI trading desk</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Dashboard sections">
+        <a href="#overview" class="active">Overview</a>
+        <a href="#positions">Positions</a>
+        <a href="#stress">Stress Tests</a>
+        <a href="#alerts">Alerts</a>
+      </nav>
+
+      <div class="connection-card">
+        <span class="pulse"></span>
+        <div>
+          <strong>Live feed</strong>
+          <span id="feedStatus">Streaming synthetic ticks</span>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AI-Powered Real-Time Trading Risk Dashboard</p>
+          <h1>Market risk command center</h1>
+        </div>
+        <div class="topbar-actions">
+          <button id="pauseBtn" class="icon-btn" title="Pause or resume live updates" aria-label="Pause live updates">
+            <span id="pauseIcon">II</span>
+          </button>
+          <button id="shockBtn" class="primary-btn">Run shock</button>
+        </div>
+      </header>
+
+      <section id="overview" class="metric-grid" aria-label="Risk overview">
+        <article class="metric-card critical">
+          <span>Portfolio VaR 95%</span>
+          <strong id="varValue">$0</strong>
+          <small id="varDelta">+0.0% vs open</small>
+        </article>
+        <article class="metric-card">
+          <span>Expected Shortfall</span>
+          <strong id="esValue">$0</strong>
+          <small>Tail loss estimate</small>
+        </article>
+        <article class="metric-card">
+          <span>Gross Exposure</span>
+          <strong id="grossExposure">$0</strong>
+          <small id="leverageValue">0.0x leverage</small>
+        </article>
+        <article class="metric-card">
+          <span>Risk Score</span>
+          <strong id="riskScore">0</strong>
+          <small id="riskLabel">Calibrating</small>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <article class="panel chart-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Portfolio P&L and VaR</h2>
+              <span>Updated every second</span>
+            </div>
+            <div class="segmented" role="group" aria-label="Chart window">
+              <button class="selected" data-window="30">30s</button>
+              <button data-window="60">60s</button>
+              <button data-window="120">120s</button>
+            </div>
+          </div>
+          <canvas id="riskChart" width="900" height="360" aria-label="Portfolio risk line chart"></canvas>
+        </article>
+
+        <article class="panel ai-panel">
+          <div class="panel-header">
+            <div>
+              <h2>AI risk analyst</h2>
+              <span>Signal summary and action plan</span>
+            </div>
+            <span id="aiBadge" class="status-badge">Watching</span>
+          </div>
+          <div id="aiNarrative" class="ai-narrative"></div>
+          <div class="confidence">
+            <span>Confidence</span>
+            <div class="bar"><span id="confidenceBar"></span></div>
+            <strong id="confidenceValue">0%</strong>
+          </div>
+        </article>
+      </section>
+
+      <section class="workspace-grid lower">
+        <article id="positions" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Live positions</h2>
+              <span>Exposure, beta, volatility, and P&L</span>
+            </div>
+            <select id="assetFilter" aria-label="Filter positions by asset class">
+              <option value="all">All assets</option>
+              <option value="Equity">Equity</option>
+              <option value="Crypto">Crypto</option>
+              <option value="FX">FX</option>
+              <option value="Commodity">Commodity</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Class</th>
+                  <th>Position</th>
+                  <th>Price</th>
+                  <th>P&L</th>
+                  <th>Risk</th>
+                </tr>
+              </thead>
+              <tbody id="positionsBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article id="stress" class="panel controls-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Stress test</h2>
+              <span>Model portfolio losses under fast shocks</span>
+            </div>
+          </div>
+          <label>
+            Equity shock
+            <input id="equityShock" type="range" min="-12" max="6" value="-4">
+            <span id="equityShockValue">-4%</span>
+          </label>
+          <label>
+            Crypto shock
+            <input id="cryptoShock" type="range" min="-25" max="12" value="-9">
+            <span id="cryptoShockValue">-9%</span>
+          </label>
+          <label>
+            FX shock
+            <input id="fxShock" type="range" min="-5" max="5" value="-1">
+            <span id="fxShockValue">-1%</span>
+          </label>
+          <div class="stress-result">
+            <span>Projected loss</span>
+            <strong id="stressLoss">$0</strong>
+          </div>
+        </article>
+      </section>
+
+      <section id="alerts" class="panel alerts-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Risk alerts</h2>
+            <span>Thresholds, concentration, and volatility changes</span>
+          </div>
+          <button id="clearAlertsBtn" class="ghost-btn">Clear</button>
+        </div>
+        <div id="alertsList" class="alerts-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
